@@ -200,26 +200,24 @@
         "License": "MIT + file LICENSE",
         "Encoding": "UTF-8",
         "Roxygen": "list(markdown = TRUE)",
-        "Imports": "dplyr, DT, gmed, httr, jsonlite, lubridate, plotly, REDCapR,\nshiny, shinycssloaders, tidyr",
+        "Imports": "dplyr,\nDT,\ngmed,\nhttr,\njsonlite,\nlubridate,\nplotly,\nREDCapR,\nshiny,\nshinycssloaders,\ntidyr",
         "Suggests": "testthat (>= 3.0.0)",
         "Config/testthat/edition": "3",
         "Config/roxygen2/version": "8.0.0",
-        "RemoteType": "github",
-        "RemoteHost": "api.github.com",
-        "RemoteRepo": "amiontools",
-        "RemoteUsername": "fbuckhold3",
-        "RemoteRef": "4dbfabf",
-        "RemoteSha": "4dbfabfa893d7e81ba913ec004ce0ac8c83e18fb",
-        "GithubRepo": "amiontools",
-        "GithubUsername": "fbuckhold3",
-        "GithubRef": "4dbfabf",
-        "GithubSHA1": "4dbfabfa893d7e81ba913ec004ce0ac8c83e18fb",
-        "NeedsCompilation": "no",
-        "Packaged": "2026-11-17 23:31:24 UTC; home_base",
         "Author": "Fred Buckhold [aut, cre]",
         "Maintainer": "Fred Buckhold <fbuckhold3@icloud.com>",
-        "Depends": "R (>= 4.1.0)",
-        "Built": "R 4.6.0; ; 2026-11-17 23:31:25 UTC; unix"
+        "Built": "R 4.6.0; ; 2026-11-19 13:31:18 UTC; unix",
+        "RemoteType": "github",
+        "RemoteHost": "api.github.com",
+        "RemoteUsername": "fbuckhold3",
+        "RemoteRepo": "amiontools",
+        "RemoteRef": "main",
+        "RemoteSha": "4dbfabfa893d7e81ba913ec004ce0ac8c83e18fb",
+        "GithubHost": "api.github.com",
+        "GithubRepo": "amiontools",
+        "GithubUsername": "fbuckhold3",
+        "GithubRef": "main",
+        "GithubSHA1": "4dbfabfa893d7e81ba913ec004ce0ac8c83e18fb"
       }
     },
     "askpass": {
@@ -1107,32 +1105,31 @@
       "description": {
         "Package": "gmed",
         "Title": "What the Package Does (One Line, Title Case)",
-        "Version": "0.0.5",
+        "Version": "0.0.6",
         "Authors@R": "\n    person(\"First\", \"Last\", , \"first.last@example.com\", role = c(\"aut\", \"cre\"))",
         "Description": "What the package does (one paragraph).",
         "License": "MIT + file LICENSE",
         "Encoding": "UTF-8",
         "Roxygen": "list(markdown = TRUE)",
-        "Suggests": "knitr, rmarkdown, testthat (>= 3.0.0)",
+        "Suggests": "knitr,\nrmarkdown,\ntestthat (>= 3.0.0)",
         "Config/testthat/edition": "3",
         "Imports": "dplyr, httr, curl, readr, jsonlite, DT, reactable, htmltools,\nplotly, rlang, config, lubridate, tidyr, shinyjs, shiny, bslib,\ndata.table, tibble, purrr, roundsui, iteviz",
-        "Remotes": "fbuckhold3/roundsui, fbuckhold3/im-ite-analyzer/r/iteviz",
         "Config/roxygen2/version": "8.0.0",
-        "RemoteType": "github",
-        "RemoteHost": "api.github.com",
-        "RemoteRepo": "gmed",
-        "RemoteUsername": "fbuckhold3",
-        "RemoteRef": "9b5163348d58bc76ab23438d296b805562d66901",
-        "RemoteSha": "9b5163348d58bc76ab23438d296b805562d66901",
-        "GithubRepo": "gmed",
-        "GithubUsername": "fbuckhold3",
-        "GithubRef": "9b5163348d58bc76ab23438d296b805562d66901",
-        "GithubSHA1": "9b5163348d58bc76ab23438d296b805562d66901",
-        "NeedsCompilation": "no",
-        "Packaged": "2026-11-19 03:01:19 UTC; home_base",
         "Author": "First Last [aut, cre]",
         "Maintainer": "First Last <first.last@example.com>",
-        "Built": "R 4.6.0; ; 2026-11-19 03:01:19 UTC; unix"
+        "Built": "R 4.6.0; ; 2026-11-19 13:37:42 UTC; unix",
+        "RemoteType": "github",
+        "Remotes": "fbuckhold3/roundsui,\nfbuckhold3/im-ite-analyzer/r/iteviz",
+        "RemoteHost": "api.github.com",
+        "RemoteUsername": "fbuckhold3",
+        "RemoteRepo": "gmed",
+        "RemoteRef": "ca82a15eec66b4a5bab8bc13cac1ce5b251afa40",
+        "RemoteSha": "ca82a15eec66b4a5bab8bc13cac1ce5b251afa40",
+        "GithubHost": "api.github.com",
+        "GithubRepo": "gmed",
+        "GithubUsername": "fbuckhold3",
+        "GithubRef": "ca82a15eec66b4a5bab8bc13cac1ce5b251afa40",
+        "GithubSHA1": "ca82a15eec66b4a5bab8bc13cac1ce5b251afa40"
       }
     },
     "gtable": {
@@ -1395,18 +1392,18 @@
         "Config/roxygen2/version": "8.0.0",
         "Author": "Fred Buckhold [aut, cre] (ORCID:\n    <https://orcid.org/0000-0001-9049-3870>)",
         "Maintainer": "Fred Buckhold <fbuckhold3@users.noreply.github.com>",
-        "Built": "R 4.6.0; ; 2026-10-31 16:27:47 UTC; unix",
+        "Built": "R 4.6.0; ; 2026-11-13 01:21:08 UTC; unix",
         "RemoteType": "github",
         "RemoteHost": "api.github.com",
         "RemoteUsername": "fbuckhold3",
         "RemoteRepo": "im-ite-analyzer",
         "RemoteSubdir": "r/iteviz",
-        "RemoteRef": "main",
+        "RemoteRef": "8eb97af5ccd48ea08b5af16af99b956b8343f530",
         "RemoteSha": "8eb97af5ccd48ea08b5af16af99b956b8343f530",
         "GithubHost": "api.github.com",
         "GithubRepo": "im-ite-analyzer",
         "GithubUsername": "fbuckhold3",
-        "GithubRef": "main",
+        "GithubRef": "8eb97af5ccd48ea08b5af16af99b956b8343f530",
         "GithubSHA1": "8eb97af5ccd48ea08b5af16af99b956b8343f530"
       }
     },
@@ -2268,7 +2265,7 @@
       "Repository": null,
       "description": {
         "Package": "reviewkit",
-        "Title": "Shared Data Snapshot and Readiness Gate for Semi-Annual Resident\nReview",
+        "Title": "Shared Data Snapshot and Readiness Gate for Semi-Annual Resident Review",
         "Version": "0.3.3",
         "Authors@R": "\n    person(\"Fred\", \"Buckhold\", , \"fbuckhold3@icloud.com\", role = c(\"aut\", \"cre\"))",
         "Description": "One snapshot of a resident's review-window data (duty hours,\n    conference attendance, MKSAP, peer reviews, faculty assessments, ITE),\n    built once when the self-evaluation is submitted and read by every later\n    step of the review (coach, second reviewer, CCC), so each step sees the\n    same numbers. Also the data-readiness gate the self-evaluation enforces\n    before submission, and JSON storage for the frozen snapshot. Built on\n    amiontools (schedule, duty hours, attendance) and gmed (RDM loading).",
@@ -2276,26 +2273,25 @@
         "Encoding": "UTF-8",
         "Roxygen": "list(markdown = TRUE)",
         "Depends": "R (>= 4.1)",
-        "Imports": "amiontools (>= 0.2.0), dplyr, gmed (>= 0.0.5), jsonlite,\nshiny, tibble",
-        "Remotes": "fbuckhold3/amiontools, fbuckhold3/gmed",
+        "Imports": "amiontools (>= 0.2.0),\ndplyr,\ngmed (>= 0.0.5),\njsonlite,\nshiny,\ntibble",
         "Suggests": "testthat (>= 3.0.0)",
         "Config/testthat/edition": "3",
         "Config/roxygen2/version": "8.0.0",
+        "Author": "Fred Buckhold [aut, cre]",
+        "Maintainer": "Fred Buckhold <fbuckhold3@icloud.com>",
+        "Built": "R 4.6.0; ; 2026-11-19 13:31:20 UTC; unix",
         "RemoteType": "github",
+        "Remotes": "fbuckhold3/amiontools,\nfbuckhold3/gmed",
         "RemoteHost": "api.github.com",
-        "RemoteRepo": "reviewkit",
         "RemoteUsername": "fbuckhold3",
+        "RemoteRepo": "reviewkit",
         "RemoteRef": "34eabfe63e487bf596102021b41ab08ac553ebf3",
         "RemoteSha": "34eabfe63e487bf596102021b41ab08ac553ebf3",
+        "GithubHost": "api.github.com",
         "GithubRepo": "reviewkit",
         "GithubUsername": "fbuckhold3",
         "GithubRef": "34eabfe63e487bf596102021b41ab08ac553ebf3",
-        "GithubSHA1": "34eabfe63e487bf596102021b41ab08ac553ebf3",
-        "NeedsCompilation": "no",
-        "Packaged": "2026-11-19 03:01:24 UTC; home_base",
-        "Author": "Fred Buckhold [aut, cre]",
-        "Maintainer": "Fred Buckhold <fbuckhold3@icloud.com>",
-        "Built": "R 4.6.0; ; 2026-11-19 03:01:24 UTC; unix"
+        "GithubSHA1": "34eabfe63e487bf596102021b41ab08ac553ebf3"
       }
     },
     "rlang": {
@@ -3273,20 +3269,20 @@
     }
   },
   "files": {
-    ".gitignore": {
-      "checksum": "ab69237994c356cc3fe285b9fc7f342d"
+    ".claude/settings.local.json": {
+      "checksum": "1af42fa71a50be06a29bb6136aecab31"
     },
     ".impeccable/config.json": {
       "checksum": "e65e6a7956e3563af09523d0ca005a57"
+    },
+    ".impeccable/hook.cache.json": {
+      "checksum": "c621d065be8711073187b15553eff49b"
     },
     "app.R": {
       "checksum": "ee3b1518474e22037fc00eecd25b8356"
     },
     "CLAUDE.md": {
       "checksum": "b5370703f1fceb646e10d76ff9cc105f"
-    },
-    "imslu.ind.dash.Rproj": {
-      "checksum": "c8d3f84a410f46d4d8b03a268e313e35"
     },
     "R/global.R": {
       "checksum": "fb3b2715cad58ccb90359647e1494675"
@@ -3331,7 +3327,7 @@
       "checksum": "9ee43b5b51934125010b8316006261f2"
     },
     "renv.lock": {
-      "checksum": "2c809f06d863d370f90c9d2e10a5b532"
+      "checksum": "d638f6e7d41fe914aba7b3389b4a38f1"
     },
     "scripts/make_fake_2042.R": {
       "checksum": "286c3a399c6981dbe5f9694b8eda534b"
