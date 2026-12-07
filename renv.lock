@@ -1299,7 +1299,7 @@
     },
     "gmed": {
       "Package": "gmed",
-      "Version": "0.0.6",
+      "Version": "0.0.7",
       "Source": "GitHub",
       "Title": "What the Package Does (One Line, Title Case)",
       "Authors@R": "person(\"First\", \"Last\", , \"first.last@example.com\", role = c(\"aut\", \"cre\"))",
@@ -1342,8 +1342,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "fbuckhold3",
       "RemoteRepo": "gmed",
-      "RemoteRef": "ca82a15eec66b4a5bab8bc13cac1ce5b251afa40",
-      "RemoteSha": "ca82a15eec66b4a5bab8bc13cac1ce5b251afa40"
+      "RemoteRef": "ffaafe15c9104386cce137faf26ea5bca7790f2b",
+      "RemoteSha": "ffaafe15c9104386cce137faf26ea5bca7790f2b"
     },
     "gtable": {
       "Package": "gtable",
