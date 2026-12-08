@@ -1105,7 +1105,7 @@
       "description": {
         "Package": "gmed",
         "Title": "What the Package Does (One Line, Title Case)",
-        "Version": "0.0.9",
+        "Version": "0.0.10",
         "Authors@R": "\n    person(\"First\", \"Last\", , \"first.last@example.com\", role = c(\"aut\", \"cre\"))",
         "Description": "What the package does (one paragraph).",
         "License": "MIT + file LICENSE",
@@ -1120,12 +1120,12 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "gmed",
         "RemoteUsername": "fbuckhold3",
-        "RemoteRef": "f74c0d9d98879f602ae2b1849ee720957b81b49a",
-        "RemoteSha": "f74c0d9d98879f602ae2b1849ee720957b81b49a",
+        "RemoteRef": "1a01549a2caa8f2fb5ed2c645bc2fcd424fd2a25",
+        "RemoteSha": "1a01549a2caa8f2fb5ed2c645bc2fcd424fd2a25",
         "GithubRepo": "gmed",
         "GithubUsername": "fbuckhold3",
-        "GithubRef": "f74c0d9d98879f602ae2b1849ee720957b81b49a",
-        "GithubSHA1": "f74c0d9d98879f602ae2b1849ee720957b81b49a",
+        "GithubRef": "1a01549a2caa8f2fb5ed2c645bc2fcd424fd2a25",
+        "GithubSHA1": "1a01549a2caa8f2fb5ed2c645bc2fcd424fd2a25",
         "NeedsCompilation": "no",
         "Packaged": "2026-12-08 14:53:33 UTC; home_base",
         "Author": "First Last [aut, cre]",
@@ -3325,7 +3325,7 @@
       "checksum": "9ee43b5b51934125010b8316006261f2"
     },
     "renv.lock": {
-      "checksum": "5fd9998da0cc7db17e7eef0e7a70c291"
+      "checksum": "2c40f732e2f23e110ee1db1e194824b1"
     },
     "scripts/make_fake_2042.R": {
       "checksum": "286c3a399c6981dbe5f9694b8eda534b"
