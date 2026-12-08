@@ -3270,6 +3270,9 @@
     }
   },
   "files": {
+    ".Rprofile": {
+      "checksum": "9b6aa631e646efc396e2aab61038aafe"
+    },
     ".claude/settings.local.json": {
       "checksum": "1af42fa71a50be06a29bb6136aecab31"
     },
