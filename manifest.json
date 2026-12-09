@@ -194,7 +194,7 @@
       "description": {
         "Package": "amiontools",
         "Title": "Shared Amion Schedule Fetch, Classification, and Crosswalk Tools",
-        "Version": "0.2.2",
+        "Version": "0.2.3",
         "Authors@R": "\n    person(\"Fred\", \"Buckhold\", , \"fbuckhold3@icloud.com\", role = c(\"aut\", \"cre\"))",
         "Description": "Shared functions for pulling resident schedule data from\n    Amion, classifying assignments into top-level rotation categories, and\n    crosswalking Amion identities against RDM resident_id records. Used by\n    amion-va-report and downstream rotation-analysis, attendance-\n    reconciliation, and duty-hour tools across the IMSLU / GME Tools\n    ecosystem.",
         "License": "MIT + file LICENSE",
@@ -212,12 +212,12 @@
         "RemoteUsername": "fbuckhold3",
         "RemoteRepo": "amiontools",
         "RemoteRef": "main",
-        "RemoteSha": "4dbfabfa893d7e81ba913ec004ce0ac8c83e18fb",
+        "RemoteSha": "2d73c06ccd1aa9b968337f5899a42f34ac7cba3d",
         "GithubHost": "api.github.com",
         "GithubRepo": "amiontools",
         "GithubUsername": "fbuckhold3",
         "GithubRef": "main",
-        "GithubSHA1": "4dbfabfa893d7e81ba913ec004ce0ac8c83e18fb"
+        "GithubSHA1": "2d73c06ccd1aa9b968337f5899a42f34ac7cba3d"
       }
     },
     "askpass": {
