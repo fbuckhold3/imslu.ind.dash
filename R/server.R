@@ -50,7 +50,12 @@ server <- function(input, output, session) {
     future_promise({
       list(
         medians = tryCatch(
-          gmed::load_cached_medians(rdm_token = token, redcap_url = url),
+          # max_age_hours = 36: the rdm-data-refresh medians job is scheduled
+          # daily on Connect, so the gmed default of 3 h would log a "stale"
+          # warning on nearly every startup. 36 h gives a late daily run slack
+          # without masking a cache that has genuinely stopped updating.
+          gmed::load_cached_medians(rdm_token = token, redcap_url = url,
+                                    max_age_hours = 36),
           error = function(e) {
             message("Cached medians load failed: ", conditionMessage(e)); NULL
           }),
