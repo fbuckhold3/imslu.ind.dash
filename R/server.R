@@ -26,9 +26,15 @@ server <- function(input, output, session) {
     residents_ready(TRUE)
   })
 
-  # Phase 2 — background R worker populates globals; poller detects completion
+  # Phase 2 — light cohort stats: cached milestone medians + faculty roster.
+  # Replaces the former live full-cohort load_rdm_complete() pull, which
+  # duplicated the entire cohort across a multisession worker AND the main
+  # process — the source of the Connect Cloud slow loads and OOM crashes.
+  # Cohort peer medians now come from the app_cache record written nightly by
+  # rdm-data-refresh (gmed::load_cached_medians, a single small REDCap read);
+  # each resident's own form data comes from Phase 3 (load_rdm_for_resident).
   observeEvent(residents_ready(), once = TRUE, {
-    if (!is.null(app_data_store)) {
+    if (!is.null(historical_medians_store)) {
       data_ready(TRUE)
       return()
     }
@@ -37,38 +43,50 @@ server <- function(input, output, session) {
     url       <- app_config$redcap_url
     fac_token <- app_config$fac_token
 
-    message("Phase 2: loading full RDM data (background)...")
+    message("Phase 2: loading cached cohort medians + faculty roster (background)...")
 
     # Only assign to globals in the callback — no reactive state touched here.
     # data_ready() is set by the poller below, which runs in the proper domain.
     future_promise({
       list(
-        rdm = gmed::load_rdm_complete(rdm_token = token, redcap_url = url,
-                                      verbose = FALSE, raw_or_label = "raw",
-                                      per_form = TRUE),
-        fac = gmed::load_faculty_roster(fac_token = fac_token, redcap_url = url)
+        medians = tryCatch(
+          gmed::load_cached_medians(rdm_token = token, redcap_url = url),
+          error = function(e) {
+            message("Cached medians load failed: ", conditionMessage(e)); NULL
+          }),
+        fac = tryCatch(
+          gmed::load_faculty_roster(fac_token = fac_token, redcap_url = url),
+          error = function(e) {
+            message("Faculty roster load failed: ", conditionMessage(e)); NULL
+          })
       )
     }, globals  = list(token = token, url = url, fac_token = fac_token),
-       packages = c("gmed", "dplyr", "httr", "jsonlite"),
+       packages = c("gmed", "dplyr", "httr", "jsonlite", "REDCapR"),
        seed     = NULL) %...>% (function(result) {
-      app_data_store       <<- result$rdm
-      faculty_roster_store <<- result$fac
+      # %||% list() so a missing/empty cache still marks the store as "loaded"
+      # (non-NULL) — the poller keys on that to unblock data_ready().
+      historical_medians_store <<- result$medians %||% list()
+      faculty_roster_store     <<- result$fac
     }) %...!% (function(err) {
       message("Phase 2 error: ", conditionMessage(err))
-      # Leave app_data_store NULL — poller will detect and unblock anyway
+      # Mark loaded-but-empty so the poller still unblocks (faculty roster /
+      # peer medians degrade gracefully rather than hanging the app).
+      historical_medians_store <<- list()
     })
 
     NULL
   })
 
-  # Poller: runs inside the reactive domain; sets data_ready once globals land
+  # Poller: runs inside the reactive domain; sets data_ready once the light
+  # cohort load lands (historical_medians_store becomes non-NULL — list() even
+  # when the cache is empty).
   observe({
     req(residents_ready())
     if (isolate(data_ready())) return()
     invalidateLater(500)
-    if (!is.null(app_data_store)) {
-      message("Phase 2 done — ", nrow(app_data_store$residents), " residents, ",
-              nrow(app_data_store$all_forms$assessment), " assessments.")
+    if (!is.null(historical_medians_store)) {
+      message("Phase 2 done — cohort medians (",
+              length(historical_medians_store), " form(s)) + faculty roster.")
       data_ready(TRUE)
     }
   })
@@ -114,9 +132,10 @@ server <- function(input, output, session) {
     id          = "auth",
     residents_r = reactive({
       req(residents_ready())
-      # Prefer Phase 2 residents (already merged + leveled via full load)
-      # but fall back to Phase 1 store while Phase 2 is still running.
-      if (data_ready()) app_data_store$residents else residents_store
+      # Phase 1 load_rdm_residents_only() already pulls the full resident_data
+      # form and computes name + Level, so it's sufficient for auth and the
+      # home-screen header (no full-cohort load needed).
+      residents_store
     })
   )
 
@@ -156,7 +175,9 @@ server <- function(input, output, session) {
       message("Phase 3 done — resident ", rec_id)
     }) %...!% (function(err) {
       message("Phase 3 error for ", rec_id, ": ", conditionMessage(err))
-      # Fall through to Phase 2 data via rdm_data()
+      # No full-cohort fallback any more (that load was the crash source);
+      # rdm_data() req()s resident_rv$ready, so the page shows the loading
+      # state rather than stale cohort-wide data on a Phase 3 failure.
     })
 
     NULL
@@ -182,21 +203,15 @@ server <- function(input, output, session) {
   # Priority: Phase 3 (per-resident, fast) > Phase 2 (full cohort, slow).
   # When Phase 2 finishes, enriches Phase 3 data with cohort stats in-place.
   rdm_data <- reactive({
-    req(values$authenticated)
-
-    if (resident_rv$ready) {
-      rd <- resident_rv$store
-      # Splice in cohort stats from Phase 2 if available
-      if (data_ready() && !is.null(app_data_store)) {
-        rd$milestone_workflow <- app_data_store$milestone_workflow
-        rd$historical_medians <- app_data_store$historical_medians
-      }
-      rd
-    } else {
-      # Phase 3 not yet done — wait for Phase 2 as fallback
-      req(data_ready())
-      app_data_store
-    }
+    req(values$authenticated, resident_rv$ready)
+    rd <- resident_rv$store
+    # Splice in cohort peer medians from the nightly app_cache (loaded in
+    # Phase 2 via gmed::load_cached_medians). milestone_workflow is left NULL
+    # on purpose — mod_milestones builds this resident's workflow from their
+    # own forms via create_milestone_workflow_from_dict().
+    if (!is.null(historical_medians_store) && length(historical_medians_store) > 0)
+      rd$historical_medians <- historical_medians_store
+    rd
   })
 
   resident_id    <- reactive({ req(values$resident); values$resident$record_id })

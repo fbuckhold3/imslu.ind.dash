@@ -143,11 +143,18 @@ faculty_roster_store <- NULL
 # Phase 1: residents only (fast — used for login auth)
 residents_store <- NULL
 
-# Phase 2: full data (slow — loaded after Phase 1 completes)
+# Phase 2: cohort peer medians from the nightly app_cache (fast, small).
+# Populated by gmed::load_cached_medians() in server.R; shape matches the old
+# load_rdm_complete() $historical_medians field (list(<form> = list(medians))).
+historical_medians_store <- NULL
+
+# Legacy full-cohort store — no longer populated at runtime (the live
+# load_rdm_complete() pull was removed; see server.R Phase 2). Kept only so the
+# unused load_app_data()/fetch_full_app_data() helpers below still resolve.
 app_data_store  <- NULL
 
 # Sanity message so it's obvious the caches just got cleared.
-message("\U0001F9F9 Cleared residents_store / app_data_store / faculty_roster_store")
+message("\U0001F9F9 Cleared residents_store / historical_medians_store / faculty_roster_store")
 
 # ── Phase 1: residents-only load (~4 s) ───────────────────────────────────────
 # Fetches only the resident_data form so the login UI appears quickly.
@@ -167,9 +174,13 @@ load_app_residents <- function() {
   residents_store
 }
 
-# ── Phase 2: full data load (~4 s) ────────────────────────────────────────────
-# Called from a future worker — returns a list so the .then() handler can
-# assign results back into the main-process globals.
+# ── DEPRECATED: full-cohort data load ─────────────────────────────────────────
+# NO LONGER CALLED at runtime. The live full-cohort load_rdm_complete() pull
+# duplicated the entire cohort in memory and was the cause of the Connect Cloud
+# slow loads / OOM crashes. server.R now loads only cached cohort medians
+# (gmed::load_cached_medians) + the faculty roster. These two helpers are left
+# here, unused, for reference / warm-start experiments only — do not re-wire
+# them into the app startup path.
 fetch_full_app_data <- function(rdm_token, redcap_url, fac_token) {
   rdm <- gmed::load_rdm_complete(
     rdm_token    = rdm_token,
