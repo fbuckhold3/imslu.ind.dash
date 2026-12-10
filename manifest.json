@@ -206,18 +206,18 @@
         "Config/roxygen2/version": "8.0.0",
         "Author": "Fred Buckhold [aut, cre]",
         "Maintainer": "Fred Buckhold <fbuckhold3@icloud.com>",
-        "Built": "R 4.6.0; ; 2026-11-19 13:31:18 UTC; unix",
+        "Built": "R 4.6.0; ; 2026-12-10 16:00:01 UTC; unix",
         "RemoteType": "github",
         "RemoteHost": "api.github.com",
         "RemoteUsername": "fbuckhold3",
         "RemoteRepo": "amiontools",
-        "RemoteRef": "main",
-        "RemoteSha": "2d73c06ccd1aa9b968337f5899a42f34ac7cba3d",
+        "RemoteRef": "9449b2f955c837e51d0a6e8857b525a76d471137",
+        "RemoteSha": "9449b2f955c837e51d0a6e8857b525a76d471137",
         "GithubHost": "api.github.com",
         "GithubRepo": "amiontools",
         "GithubUsername": "fbuckhold3",
-        "GithubRef": "main",
-        "GithubSHA1": "2d73c06ccd1aa9b968337f5899a42f34ac7cba3d"
+        "GithubRef": "9449b2f955c837e51d0a6e8857b525a76d471137",
+        "GithubSHA1": "9449b2f955c837e51d0a6e8857b525a76d471137"
       }
     },
     "askpass": {
@@ -1105,32 +1105,31 @@
       "description": {
         "Package": "gmed",
         "Title": "What the Package Does (One Line, Title Case)",
-        "Version": "0.0.10",
+        "Version": "0.0.11",
         "Authors@R": "\n    person(\"First\", \"Last\", , \"first.last@example.com\", role = c(\"aut\", \"cre\"))",
         "Description": "What the package does (one paragraph).",
         "License": "MIT + file LICENSE",
         "Encoding": "UTF-8",
         "Roxygen": "list(markdown = TRUE)",
-        "Suggests": "knitr, rmarkdown, testthat (>= 3.0.0)",
+        "Suggests": "knitr,\nrmarkdown,\ntestthat (>= 3.0.0)",
         "Config/testthat/edition": "3",
         "Imports": "dplyr, httr, curl, readr, jsonlite, DT, reactable, htmltools,\nplotly, rlang, config, lubridate, tidyr, shinyjs, shiny, bslib,\ndata.table, tibble, purrr, roundsui, iteviz",
-        "Remotes": "fbuckhold3/roundsui, fbuckhold3/im-ite-analyzer/r/iteviz",
         "Config/roxygen2/version": "8.0.0",
-        "RemoteType": "github",
-        "RemoteHost": "api.github.com",
-        "RemoteRepo": "gmed",
-        "RemoteUsername": "fbuckhold3",
-        "RemoteRef": "1a01549a2caa8f2fb5ed2c645bc2fcd424fd2a25",
-        "RemoteSha": "1a01549a2caa8f2fb5ed2c645bc2fcd424fd2a25",
-        "GithubRepo": "gmed",
-        "GithubUsername": "fbuckhold3",
-        "GithubRef": "1a01549a2caa8f2fb5ed2c645bc2fcd424fd2a25",
-        "GithubSHA1": "1a01549a2caa8f2fb5ed2c645bc2fcd424fd2a25",
-        "NeedsCompilation": "no",
-        "Packaged": "2026-12-08 14:53:33 UTC; home_base",
         "Author": "First Last [aut, cre]",
         "Maintainer": "First Last <first.last@example.com>",
-        "Built": "R 4.6.0; ; 2026-12-08 14:53:33 UTC; unix"
+        "Built": "R 4.6.0; ; 2026-12-10 15:59:54 UTC; unix",
+        "RemoteType": "github",
+        "Remotes": "fbuckhold3/roundsui,\nfbuckhold3/im-ite-analyzer/r/iteviz",
+        "RemoteHost": "api.github.com",
+        "RemoteUsername": "fbuckhold3",
+        "RemoteRepo": "gmed",
+        "RemoteRef": "7bd405734d21eab71d6841f792e5bdd881efdf58",
+        "RemoteSha": "7bd405734d21eab71d6841f792e5bdd881efdf58",
+        "GithubHost": "api.github.com",
+        "GithubRepo": "gmed",
+        "GithubUsername": "fbuckhold3",
+        "GithubRef": "7bd405734d21eab71d6841f792e5bdd881efdf58",
+        "GithubSHA1": "7bd405734d21eab71d6841f792e5bdd881efdf58"
       }
     },
     "gtable": {
@@ -3270,14 +3269,14 @@
     }
   },
   "files": {
-    ".Rprofile": {
-      "checksum": "9b6aa631e646efc396e2aab61038aafe"
-    },
     ".claude/settings.local.json": {
       "checksum": "1af42fa71a50be06a29bb6136aecab31"
     },
     ".impeccable/config.json": {
       "checksum": "e65e6a7956e3563af09523d0ca005a57"
+    },
+    ".Rprofile": {
+      "checksum": "9b6aa631e646efc396e2aab61038aafe"
     },
     "app.R": {
       "checksum": "ee3b1518474e22037fc00eecd25b8356"
@@ -3328,7 +3327,7 @@
       "checksum": "9ee43b5b51934125010b8316006261f2"
     },
     "renv.lock": {
-      "checksum": "2c40f732e2f23e110ee1db1e194824b1"
+      "checksum": "40b3227bb98080502730b928415966ad"
     },
     "scripts/make_fake_2042.R": {
       "checksum": "286c3a399c6981dbe5f9694b8eda534b"

@@ -242,8 +242,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "fbuckhold3",
       "RemoteRepo": "amiontools",
-      "RemoteRef": "2d73c06ccd1aa9b968337f5899a42f34ac7cba3d",
-      "RemoteSha": "2d73c06ccd1aa9b968337f5899a42f34ac7cba3d"
+      "RemoteRef": "9449b2f955c837e51d0a6e8857b525a76d471137",
+      "RemoteSha": "9449b2f955c837e51d0a6e8857b525a76d471137"
     },
     "askpass": {
       "Package": "askpass",
@@ -1299,7 +1299,7 @@
     },
     "gmed": {
       "Package": "gmed",
-      "Version": "0.0.10",
+      "Version": "0.0.11",
       "Source": "GitHub",
       "Title": "What the Package Does (One Line, Title Case)",
       "Authors@R": "person(\"First\", \"Last\", , \"first.last@example.com\", role = c(\"aut\", \"cre\"))",
@@ -1342,8 +1342,8 @@
       "RemoteHost": "api.github.com",
       "RemoteUsername": "fbuckhold3",
       "RemoteRepo": "gmed",
-      "RemoteRef": "1a01549a2caa8f2fb5ed2c645bc2fcd424fd2a25",
-      "RemoteSha": "1a01549a2caa8f2fb5ed2c645bc2fcd424fd2a25"
+      "RemoteRef": "7bd405734d21eab71d6841f792e5bdd881efdf58",
+      "RemoteSha": "7bd405734d21eab71d6841f792e5bdd881efdf58"
     },
     "gtable": {
       "Package": "gtable",
