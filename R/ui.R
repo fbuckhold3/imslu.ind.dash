@@ -18,6 +18,16 @@ ui <- roundsui::roundsui_page(
   gmed::load_gmed_styles(),
 
   tags$head(
+    # Pin the app to light mode BEFORE any CSS paints. This app hardcodes
+    # light backgrounds throughout, but roundsui-tokens.css flips
+    # --roundsui-ink to near-white under @media (prefers-color-scheme: dark),
+    # so residents whose device was in dark mode saw white-on-white form text
+    # (readable only when highlighted). roundsui documents
+    # :root[data-theme="light"] as overriding the OS preference in both
+    # directions; setting it on <html> here makes the light tokens win.
+    tags$script(HTML(
+      "document.documentElement.setAttribute('data-theme', 'light');"
+    )),
     # Bootstrap Icons
     tags$link(
       rel  = "stylesheet",
@@ -30,6 +40,9 @@ ui <- roundsui::roundsui_page(
     # gmed-themes.css (shared with imslu.ccc.dashboard, which used this same
     # tile layout). Only this app's own grid column count stays local.
     tags$style(HTML("
+      /* Belt-and-suspenders with the head script above: keep native controls
+         (inputs, date pickers, scrollbars) light too. */
+      :root { color-scheme: light; }
       .gmed-nav-grid {
         display: grid !important;
         grid-template-columns: repeat(4, 1fr) !important;
